@@ -1,0 +1,109 @@
+:root {
+  --animation-blue: #2563eb;
+  --animation-purple: #9333ea;
+  --animation-pink: #ec4899;
+  --animation-cyan: #22b8cf;
+}
+
+.animation-stage {
+  min-block-size: 14rem;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.shape {
+  inline-size: 6rem;
+  block-size: 6rem;
+}
+
+/* Shape transformation */
+
+.shape-clip {
+  background: var(--animation-blue);
+  animation: shape-morph 5s ease-in-out infinite;
+}
+
+@keyframes shape-morph {
+  0%, 100% {
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    transform: rotate(0deg);
+  }
+
+  50% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transform: rotate(90deg);
+  }
+}
+
+/* Colour and filter animation */
+
+.shape-filter {
+  background: linear-gradient(
+    135deg,
+    var(--animation-blue),
+    var(--animation-purple)
+  );
+  border-radius: 25%;
+  animation: colour-shift 5s ease-in-out infinite;
+}
+
+@keyframes colour-shift {
+  0%, 100% {
+    filter: hue-rotate(0deg);
+    transform: scale(1);
+  }
+
+  50% {
+    filter: hue-rotate(160deg);
+    transform: scale(1.2);
+  }
+}
+
+/* Blend mode animation */
+
+.blend-circle {
+  inline-size: 6rem;
+  block-size: 6rem;
+  border-radius: 50%;
+  position: absolute;
+  mix-blend-mode: multiply;
+}
+
+.blend-one {
+  background: var(--animation-cyan);
+  animation: blend-motion 3s ease-in-out infinite alternate;
+}
+
+.blend-two {
+  background: var(--animation-pink);
+  animation: blend-motion 3s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes blend-motion {
+  from {
+    transform: translateX(-2rem);
+  }
+
+  to {
+    transform: translateX(2rem);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .shape-clip,
+  .shape-filter,
+  .blend-circle {
+    animation: none;
+  }
+
+  .blend-one {
+    transform: translateX(-1rem);
+  }
+
+  .blend-two {
+    transform: translateX(1rem);
+  }
+}
