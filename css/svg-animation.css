@@ -1,0 +1,79 @@
+.svg-stage {
+  overflow: hidden;
+}
+
+.svg-stage svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+#cloud_one {
+  animation: cloud-drift 8s ease-in-out infinite;
+}
+
+#cloud_two {
+  animation: cloud-drift 10s ease-in-out infinite reverse;
+}
+
+@keyframes cloud-drift {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(15px);
+  }
+}
+
+#_Grain_one_roup_,
+#rain_two,
+#rain_three {
+  animation: rainfall 1.5s linear infinite;
+}
+
+#rain_two {
+  animation-delay: -0.5s;
+}
+
+#rain_three {
+  animation-delay: -1s;
+}
+
+@keyframes rainfall {
+  0% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+#Stteam {
+  animation: rising-steam 4s ease-in-out infinite;
+}
+
+@keyframes rising-steam {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-stage svg * {
+    animation: none;
+  }
+}
